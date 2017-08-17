@@ -605,7 +605,6 @@ PRODUCT_PACKAGES_DEBUG := \
     ss \
     start_with_lockagent \
     strace \
-    su \
     sanitizer-status \
     tracepath \
     tracepath6 \
@@ -615,6 +614,11 @@ PRODUCT_PACKAGES_DEBUG := \
     unwind_symbols \
 
 # LINT.ThenChange(/target/product/generic/Android.bp)
+
+ifeq ($(HALCYON_BUILD),)
+PRODUCT_PACKAGES_DEBUG += \
+    su
+endif
 
 # The set of packages whose code can be loaded by the system server.
 PRODUCT_SYSTEM_SERVER_APPS += \
