@@ -78,8 +78,8 @@ LAYOUTLIB_RES_FILES := $(shell find frameworks/base/core/res/res -type f -not -p
 EMULATED_OVERLAYS_FILES := $(shell find frameworks/base/packages/overlays/*/res/ | sort)
 LAYOUTLIB_SUPPORTED_DEVICES := raviole/oriole raviole/raven bluejay/bluejay pantah/panther pantah/cheetah lynx/lynx felix/felix shusky/shiba shusky/husky \
 	akita/akita caimito/tokay caimito/caiman caimito/komodo comet/comet tangorpro/tangorpro tegu/tegu muzel/blazer muzel/frankel muzel/mustang rango/rango
-LAYOUTLIB_DEVICE_OVERLAYS_FILES := $(addsuffix /overlay/frameworks/base/core/res/res/values/*, $(addprefix device/google/, $(LAYOUTLIB_SUPPORTED_DEVICES)))
-LAYOUTLIB_DEVICE_OVERLAYS_FILES := $(shell find $(LAYOUTLIB_DEVICE_OVERLAYS_FILES) | sort)
+_layoutlib_device_overlay_patterns := $(addsuffix /overlay/frameworks/base/core/res/res/values/*, $(addprefix device/google/, $(LAYOUTLIB_SUPPORTED_DEVICES)))
+LAYOUTLIB_DEVICE_OVERLAYS_FILES := $(sort $(wildcard $(_layoutlib_device_overlay_patterns)))
 
 # SBOM of layoutlib artifacts
 LAYOUTLIB_SBOM := $(call intermediates-dir-for,PACKAGING,layoutlib-sbom,HOST)
